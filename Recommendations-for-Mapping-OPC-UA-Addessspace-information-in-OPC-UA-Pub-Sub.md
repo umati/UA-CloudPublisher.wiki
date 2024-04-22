@@ -14,46 +14,73 @@
 * Dimensioning for approx. 350 subscribers (machines + dashboard users)
 * Custom DataType must be included
 
-# ideas:
+# Examples
+The following examples are used for all recommendation:
+- mqtt dev.umati.app : umati/v2/vdw/devclient/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382
+
+# Ideas:
 * in topic structure 
 * BrowsePath as Property in [MetaDataField](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.3.2)
 * Properties of [DataSetWriterProperties](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.4.4)
 * Defining additional Fields in Dataset
+- DataSetClass ?
 
 # Recommendation Topic Struturce
 ## Overview
-- Hierarchie 
-## advantages
-todo
+- Hierarchial Reference will be mapped via the topic strutuce.
+Topic im umati:
+`<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/Monitoring/MachineTool`
+Encoding:
+- DataVariable -> Field (Properties in [MetaDataField](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.3.2) Properties)
+- Properties -> [DataSetWriterProperties](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.4.4)
 
-## disadvantages
+## Advantages
+- easy to understand / debug
+- smaller DataSets
+
+## Disadvantages
 - fit not good in opc ua standard
+- more topic to watch/oganize
+- not hierachical reference can be mapped (additional reommendation is needed)
+- TypeInformation are not mapped
 
 # Recommendation Property of MetaDataField
 ## Overview
-todo
-## advantages
-todo
+- Hierarchial Reference and other semantic information are mapped via MetaDataField. All variables of one machine are mapped to one datset
+Topic im umati:
+`<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/`
 
-## disadvantages
-todo
+Encoding:
+- Variables-> Fields
+-Properties are used to include semantic information.
+| Key           | Value    | Value DataType | Comment                                                            |
+|---------------|----------|----------------|--------------------------------------------------------------------|
+| ReferenceType | targetId | NodeID         | TargetId is the other nodeId of the reference linked with the node |
+| AttributeName | Value    | BaseDataType   |                                                                    |
+
+## Advantages
+- only one topic per Writer
+- 
+
+## Disadvantages
+- semantic missmatch with term property
 
 # Recommendation Property of DataSetWriterProperties
 ## Overview
 todo
-## advantages
+## Advantages
 todo
 
-## disadvantages
+## Disadvantages
 todo
 
 # Recommendation Additional fields in Dataset
 ## Overview
 todo
-## advantages
+## Advantages
 todo
 
-## disadvantages
+## Disadvantages
 todo
 
 
