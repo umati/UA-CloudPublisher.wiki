@@ -23,7 +23,7 @@ The following examples are used for all recommendation:
 * BrowsePath as Property in [MetaDataField](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.3.2)
 * Properties of [DataSetWriterProperties](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.4.4)
 * Defining additional Fields in Dataset
-- DataSetClass ?
+* DataSetClass ?
 
 # Recommendation Topic Struturce
 ## Overview
@@ -52,11 +52,33 @@ Topic im umati:
 
 Encoding:
 - Variables-> Fields
--Properties are used to include semantic information.
+- Properties are used to include semantic information.
+
 | Key           | Value    | Value DataType | Comment                                                            |
 |---------------|----------|----------------|--------------------------------------------------------------------|
 | ReferenceType | targetId | NodeID         | TargetId is the other nodeId of the reference linked with the node |
-| AttributeName | Value    | BaseDataType   |                                                                    |
+
+## Advantages
+- only one topic per Writer
+
+## Disadvantages
+- semantic missmatch with term property
+- a lot of semantic is encoded in the properties
+
+# Recommendation Property of DataSetWriterProperties
+## Overview
+- Hierarchial Reference and other semantic information are mapped via DataSetWriterProperties. All variables of one machine are mapped to one datset
+
+## Topic:
+`<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/`
+
+## Encoding
+- Variables-> Fields
+- Properties are used to include semantic information.
+
+| Key           | Value    | Value DataType | Comment                                                            |
+|---------------|----------|----------------|--------------------------------------------------------------------|
+| ReferenceType | targetId | NodeID         | TargetId is the other nodeId of the reference linked with the node |
 
 ## Advantages
 - only one topic per Writer
@@ -64,25 +86,46 @@ Encoding:
 
 ## Disadvantages
 - semantic missmatch with term property
+- a lot of semantic is encoded in the properties
 
-# Recommendation Property of DataSetWriterProperties
-## Overview
-todo
-## Advantages
-todo
-
-## Disadvantages
-todo
 
 # Recommendation Additional fields in Dataset
+
 ## Overview
-todo
+The semantic Information like hasTypedefinition or hasParent are seperat fields definied in the DataSetMetadata
+
+## Topic
+`<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/`
+
+## Encoding
+Variables -> Fields 
+References are seperate Fields
+
 ## Advantages
+- data messages contain the semantic directly (easier to read)
+
+## Disadvantages
+- additional custom field which are not standardized
+- big data messages (containing a lot of semantic)
+
+## Recommendation using DataSetClass 
+## Overview
+The DataSetClass contains additonal information 
+
+## Topics:
+`<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/`
+
+## Encoding 
 todo
 
+## Advantages
+todo
 ## Disadvantages
 todo
 
 
+# Recommendation combined some of the other reommendations
+e.g
+use DataClassID for Type and Fields
 
 
