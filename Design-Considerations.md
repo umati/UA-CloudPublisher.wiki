@@ -20,3 +20,7 @@ In future it might be beneficial to implement a protocol that enables the call o
 ## Implementation effort
 ## Politics
 ## Bugs and Instabilities
+This Section deals with Bugs and instabillities.
+### Invalid MQtt Adress leads to crash of the program
+This is anoying because the mqtt Adress is stored some where, so it is difficult to change it back.
+### Subscribuing to all variables via command leads to error.
