@@ -1,6 +1,14 @@
 This pages collects design consideration fro the new OPCUA Mqtt Gateway under several Aspects.
 
 ## State of Current Developement
+This section contains the capabilities of the current OPC UA Cloudpublisher.
+### Pubish Nodes with fixed NodeId
+It is possible to publish Nodes identified by their NodeId.
+### Save/Load NodeIds for Publishing
+It is possible to save/load a configuration of NodeIds that are to published to Mqtt.
+### Web UI for configuration
+The OPC UA Cloud Publisher allready delivers a simple Web-Interface for configuration.
+### Online Connection
 ## Missing Features (Missing in current State)
 This section contains Features that might be interresting to have in a MqttGateway.
 ### Missing possibility to call OPC UA Methods
