@@ -29,6 +29,7 @@ The following examples are used for all recommendation:
 * Properties of [DataSetWriterProperties](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.4.4)
 * Defining additional Fields in Dataset
 * DataSetClass ?
+* By-Pass Address Information with e.g. CloudLibrary
 
 # Recommendation Topic Struturce
 ## Overview
