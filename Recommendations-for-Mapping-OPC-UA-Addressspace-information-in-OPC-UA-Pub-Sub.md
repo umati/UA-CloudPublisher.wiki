@@ -1,3 +1,8 @@
+# Problem Description
+
+Most OPC UA applications use a Server/Client model rather than Publisher/Subscriber (Pub/Sub). Furthermore, almost all Companion Specifications define an Address Space and no DataSetClasses or DataSets. For the umati Dashboard, the semantics of the address space are essential. Therefore, a mapping between OPC UA Address Space and OPC UA Pub/Sub must be defined for use with umati.
+
+
 # Requirements to the Mapping 
 (see https://github.com/umati/UA-CloudPublisher/issues/5#issuecomment-2060608587)
 * Be able to react to dynamic changes in the address space (nodes are added / nodes are deleted)
