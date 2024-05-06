@@ -33,9 +33,10 @@ The following examples are used for all recommendation:
 
 # Recommendation Topic Struturce
 ## Overview
-- Hierarchial Reference will be mapped via the topic strutuce.
+Hierarchial Reference will be mapped via the topic strutuce.
 Topic im umati:
 `<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/Monitoring/MachineTool`
+
 Encoding:
 - DataVariable -> Field (Properties in [MetaDataField](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.3.2) Properties)
 - Properties -> [DataSetWriterProperties](https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.4.4)
@@ -52,7 +53,7 @@ Encoding:
 
 # Recommendation Property of MetaDataField
 ## Overview
-- Hierarchial Reference and other semantic information are mapped via MetaDataField. All variables of one machine are mapped to one datset
+Hierarchial Reference and other semantic information are mapped via MetaDataField. All variables of one machine are mapped to one datset
 Topic im umati:
 `<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/`
 
@@ -73,7 +74,7 @@ Encoding:
 
 # Recommendation Property of DataSetWriterProperties
 ## Overview
-- Hierarchial Reference and other semantic information are mapped via DataSetWriterProperties. All variables of one machine are mapped to one datset
+Hierarchial Reference and other semantic information are mapped via DataSetWriterProperties. All variables of one machine are mapped to one datset
 
 ## Topic:
 `<Prefix>/json/data/<PublisherId>/MachineToolType/nsu=http:_2F_2Fwww.3yourmind.com_2FBasicAMMachine_2F;i=66382/`
