@@ -30,6 +30,7 @@ The following examples are used for all recommendation:
 * Defining additional Fields in Dataset
 * DataSetClass ?
 * By-Pass Address Information with e.g. CloudLibrary
+* Encoding im Name of the Field (siehe https://www.linkedin.com/posts/opc-foundation_the-concept-of-using-asset-hierarchies-as-activity-7154150574630838273-zZTQ?utm_source=share&utm_medium=member_desktop)
 
 # Recommendation Topic Struturce
 ## Overview
