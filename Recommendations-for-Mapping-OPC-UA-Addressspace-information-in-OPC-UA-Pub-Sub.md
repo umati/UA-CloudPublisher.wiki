@@ -31,6 +31,9 @@ The following examples are used for all recommendation:
 * DataSetClass ?
 * By-Pass Address Information with e.g. CloudLibrary
 * Encoding im Name of the Field (siehe https://www.linkedin.com/posts/opc-foundation_the-concept-of-using-asset-hierarchies-as-activity-7154150574630838273-zZTQ?utm_source=share&utm_medium=member_desktop)
+* https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.3.4
+* https://reference.opcfoundation.org/Core/Part14/v105/docs/6.2.3.5
+
 
 # Recommendation Topic Struturce
 ## Overview
