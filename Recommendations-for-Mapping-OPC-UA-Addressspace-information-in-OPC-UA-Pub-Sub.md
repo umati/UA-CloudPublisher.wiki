@@ -65,5 +65,25 @@ Also references can be mapped into the description.
 todo
 
 
+Data/<PublisherID>/<ExpandedMachineNodeID>/#
 
+Data/<PublisherID>/<ExpandedMachineNodeID>/3:ActiveProgramm
+{
+	Name:
+	NumberInList:
+}
+
+metadata/<MachineNodeID>/3:ActiveProgram
+{
+Name = [nsURI]:Production.[nsURI]:ActiveProgram.[nsURI]:State
+Description = JSON( ObjectType/VariableType / NodeID, AddtionalReference,...)
+Fields
+}
+
+Data/<MachineNodeID>/3:Production/3:ActiveProgram/1:State
+Data/<MachineNodeID>/3:Production.3:ActiveProgram.1:State
+{
+	Name = ActiveProgramm/State
+	CurrentState:"Running"
+}
 
