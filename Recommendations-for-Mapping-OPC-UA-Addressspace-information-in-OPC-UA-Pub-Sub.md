@@ -20,6 +20,50 @@ Most OPC UA applications use a Server/Client model rather than Publisher/Subscri
 * Dimensioning for approx. 350 subscribers (machines + dashboard users)
 * Custom DataType must be included
 * The Address space include at least OPC UA machinery and maybe other  Companion Specifications based on it.
+* The entry point of the mapping are the machine object in the MAchines folder of Machinery
 
 # Desing Decision
 * The concept of OPC UA Part 14 should be followed as far as possible.
+
+# Mapping 
+
+## Mapping of Objects and Variables
+* A object is mapped to a DataSet 
+* A variable is mapped as field to the DataSet.
+If the variable contains childs (other Variables) a DataSet with the Childs is created.
+
+### Example
+
+![image](https://github.com/umati/UA-CloudPublisher/assets/12342602/91eae1d7-9d6f-4246-abb2-0ec5ea9b59bc)
+The image shows a part of a address space
+Each object is mapped to a DataSet:
+- Production 
+- ActiveProgram
+- State
+The Properties Name NumberInList, Id, Number are fields of the DataSets. The value of the CurrentState is mapped as field of the ActiveProgram and has a DataSet with his properties
+- Production
+- ActiveProgram
+  - Name
+  - NumberInList
+  - CurrentState
+- State
+- CurrentState
+  - Id
+  - Number
+
+### Explanation
+
+A field can also contain properties but no other variables but the address space can contain more hierarchies. Properties of object also can not mapped to the properties of a field. A uniform mapping is therefore used for objects and variables so that access is always the same.
+
+## Mapping of Reference
+
+The Name of a DataSet is created by the BrowesPath of the object. The NamespaceUri is used instead of the NamespaceIndex so the Path is server independent.
+It is possible that other BrowesPath are also possible. Alternative BrowsePath can be mapped to the description (see description feed of the MetaData)
+Also references can be mapped into the description.
+
+## Topic Strucute
+todo
+
+
+
+
