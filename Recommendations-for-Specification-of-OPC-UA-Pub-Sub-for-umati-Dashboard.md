@@ -1,46 +1,54 @@
-This document define a recommendation a way to transfer a OPC UA address space into OPC UA Pub/Sub
+# OPC UA Pub/Sub Interface Description
 
-# Problem Description
+This document defines a recommendation for transferring an OPC UA address space into OPC UA Pub/Sub.
 
-Most OPC UA applications use a Server/Client model rather than Publisher/Subscriber (Pub/Sub). Furthermore, almost all Companion Specifications define an Address Space and no DataSetClasses or DataSets. For the umati Dashboard, the semantics of the address space are essential. Therefore, a mapping between OPC UA Address Space and OPC UA Pub/Sub must be defined for use with umati.
+## Problem Description
 
-# Requirements to the Mapping 
-(see https://github.com/umati/UA-CloudPublisher/issues/5#issuecomment-2060608587)
-* Be able to react to dynamic changes in the address space (nodes are added / nodes are deleted)
-* Resolve pro-mans references (NodeId as values)
-* Hierarchy references must be mapped
-* No-hierachy references should be mapped if necessary
-* Provide TypeInformation
-* Methods should already be considered
-* Online detection (possibly as separate topics)
-* Objects that can be empty.
-* Events / alarms must be able to be mapped
-* Coordinate the completeness of the run
-* The encoding should be UA JSON
-* Dimensioning for approx. 350 subscribers (machines + dashboard users)
-* Custom DataType must be included
-* The Address space include at least OPC UA machinery and maybe other  Companion Specifications based on it.
-* The entry point of the mapping are the machine object in the MAchines folder of Machinery
+Most OPC UA applications use a Server/Client model rather than a Publisher/Subscriber (Pub/Sub) model. Additionally, almost all Companion Specifications define an Address Space but no DataSetClasses or DataSets. For the umati Dashboard, the semantics of the address space are essential. Therefore, a mapping between the OPC UA Address Space and OPC UA Pub/Sub must be defined for use with umati.
 
-# Desing Decision
-* The concept of OPC UA Part 14 should be followed as far as possible.
+## Requirements for the Mapping
 
-# Mapping 
+(Reference: https://github.com/umati/UA-CloudPublisher/issues/5#issuecomment-2060608587)
 
-## Mapping of Objects and Variables
-* A object is mapped to a DataSet 
-* A variable is mapped as field to the DataSet.
-If the variable contains childs (other Variables) a DataSet with the Childs is created.
+- Ability to react to dynamic changes in the address space (nodes added/deleted)
+  - Changes should be detected by monitoring NodeManagement events.
+- Resolve references to nodes (NodeId as values)
+- Hierarchy references must be mapped
+- Non-hierarchy references should be mapped if necessary
+  - Non-hierarchy references are mapped if relevant to the data semantics.
+- Provide type information
+- Methods should be considered
+- Online detection (possibly as separate topics)
+- Allow empty objects
+- Events/alarms must be mappable
+- Coordinate the completeness of the run
+- Encoding should be UA JSON
+- Dimensioning for approximately 350 subscribers (machines + dashboard users)
+- Custom DataTypes must be included
+- The address space includes at least OPC UA Machinery and possibly other Companion Specifications based on it.
+- The entry point of the mapping is the machine object in the Machines folder of Machinery.
 
-### Example
+## Design Decisions
+
+The concept of OPC UA Part 14 should be followed as closely as possible.
+
+## Mapping
+
+### Mapping of Objects and Variables
+
+- An object is mapped to a DataSet.
+- A variable is mapped as a field to the DataSet. If the variable contains children (other variables), a DataSet with the children is created.
+
+#### Example
 
 ![image](https://github.com/umati/UA-CloudPublisher/assets/12342602/91eae1d7-9d6f-4246-abb2-0ec5ea9b59bc)
-The image shows a part of a address space
-Each object is mapped to a DataSet:
-- Production 
+
+The image shows a part of an address space. Each object is mapped to a DataSet:
+- Production
 - ActiveProgram
 - State
-The Properties Name NumberInList, Id, Number are fields of the DataSets. The value of the CurrentState is mapped as field of the ActiveProgram and has a DataSet with his properties
+
+The properties Name, NumberInList, Id, and Number are fields of the DataSets. The value of CurrentState is mapped as a field of ActiveProgram and has a DataSet with its properties:
 - Production
 - ActiveProgram
   - Name
@@ -53,28 +61,28 @@ The Properties Name NumberInList, Id, Number are fields of the DataSets. The val
 
 ### Explanation
 
-A field can also contain properties but no other variables but the address space can contain more hierarchies. Properties of object also can not mapped to the properties of a field. A uniform mapping is therefore used for objects and variables so that access is always the same.
+A field can also contain properties but no other variables, even though the address space can contain more hierarchies. Properties of objects also cannot be mapped to the properties of a field. Therefore, a uniform mapping is used for objects and variables so that access is always consistent.
 
-## Mapping of Reference
+## Mapping of References
 
-The Name of a DataSet is created by the BrowesPath of the object. The NamespaceUri is used instead of the NamespaceIndex so the Path is server independent.
-It is possible that other BrowesPath are also possible. Alternative BrowsePath can be mapped to the description (see description feed of the MetaData)
-Also references can be mapped into the description.
+The name of a DataSet is created by the BrowsePath of the object. The NamespaceUri is used instead of the NamespaceIndex to make the path server-independent. Other BrowsePaths may also be possible. Alternative BrowsePaths can be mapped to the description (see description field of the MetaData). References can also be mapped into the description.
 
 ## Topic Structure
 
-The generic Topic structure for OPC UA is
+The generic topic structure for OPC UA is:
+
 `<Prefix>/<Encoding>/<MqttMessageType>/<PublisherId>/[<WriterGroup>[/<DataSetWriter>]]`
 
-For the umati Dashboard this Topic structure is restricted as followed:
+For the umati Dashboard, this topic structure is restricted as follows:
+
 - `<Prefix> = umati.v3`
 - `<Encoding> = json`
-- `<MqttMessageType> as in OPC UA PUB/SUB `
+- `<MqttMessageType> = as defined in OPC UA PUB/SUB`
 - `<PublisherId> = Name of the Client`
-- `<WriterGroup> = Expanded NodeId of the object that represents the machine`
+- `<WriterGroup> = Expanded NodeId of the object representing the machine`
 - `<DataSetWriter> = BrowsePath`
 
-The BrowsePath in the DataSetWriter is build with a "." between each BrowseNames. The BrowseNames use only the namespaceindex to avoid collisions. For identification of the object the Name of the DataSet with expanded nodeid must be used.
+The BrowsePath in the DataSetWriter is built with a "." between each BrowseName. The BrowseNames use only the namespace index to avoid collisions. For identification of the object, the name of the DataSet with expanded NodeId must be used.
 
 **Examples**
 ```umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/2:Identification
@@ -88,90 +96,95 @@ umati.v3/json/metadata/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcase
 umati.v3/json/metadata/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production.3:ActiveProgram.1:State
 ```
 
-**alternativ**
+**Alternative**
 
-To be discussed: Instead of build a large TopicName with "." from the BrowsePath. The Path can also be split into different topic level like here:
+To be discussed: Instead of building a large topic name with "." from the BrowsePath, the path can also be split into different topic levels as shown here:
+
 ```
 umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/2:Identification
 umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production/3:ActiveProgram
 umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production/3:ActiveProgram/1:State
 ```
-This solution is maybe better to debug but do not fit with the OPC UA PubSub sepc
 
-## DateSetMeta 
-The field of the DataSetMeta should mapped as flowed:
-* Namespaces = as definied in Part 14
-* StructureDataTypes = as definied in Part 14
-* Name = BrowsePath with NamespaceUri instead of namespaceindex 
-* Description = JSON-Object containing additional semantics (e.g, references)
-* Fields = Contains the Field description of the variables/properties
-  * Name = ExpanedBrowseName (NameSpaceUri#Name)
-  * Properties = Not Used
-  * other properties as definied in Part 14
-* DataSetClassId = as definied in Part 14
-* ConfigurationVersion = as defined in Part 14
+This solution might be better for debugging but does not fit with the OPC UA PubSub specification.
 
-**Description-JSON**
-The Description field need to contain the following entries. The JSON object can extended vendor-specific if nessasary.
+## DataSetMeta
+
+The fields of DataSetMeta should be mapped as follows:
+
+- Namespaces = as defined in Part 14
+- StructureDataTypes = as defined in Part 14
+- Name = BrowsePath with NamespaceUri instead of namespace index
+- Description = JSON object containing additional semantics (e.g., references)
+- Fields = Contains the field description of the variables/properties
+  - Name = ExpandedBrowseName (NamespaceUri#Name)
+  - Properties = Not used
+  - Other properties as defined in Part 14
+- DataSetClassId = as defined in Part 14
+- ConfigurationVersion = as defined in Part 14
+
+**Description JSON**
+
+The description field needs to contain the following entries. The JSON object can be extended vendor-specifically if necessary.
 
 | Name                 | DataType       | Dimension | ModellingRule | Description                                                     |
 |----------------------|----------------|-----------|---------------|-----------------------------------------------------------------|
-| Type                 | Browsename     | Scalar    | optional      | Name of the Type of the ObjectType or the VariableType          |
-| TypeNodeID           | ExtendedNodeId | Scalar    |               | NodeId of the Type of the ObjectType or the VariableType        |
-| AdditionalBrowsePath | String         | Scalar    | optional      | If additional BrowsePath exist they can be covered here         |
-| AddtionalReference   | KeyValuePair   | Array     | optional      | Additional Reference from the object. For example GenerateEvent |
-| Description          | String         |  Scalar   |   optional    | Description as definied for the description field in PArt 14    |
+| Type                 | BrowseName     | Scalar    | optional      | Name of the type of the ObjectType or VariableType              |
+| TypeNodeID           | ExtendedNodeId | Scalar    |               | NodeId of the type of the ObjectType or VariableType            |
+| AdditionalBrowsePath | String         | Scalar    | optional      | If additional BrowsePaths exist, they can be included here      |
+| AdditionalReference  | KeyValuePair   | Array     | optional      | Additional references from the object, e.g., GenerateEvent      |
+| Description          | String         | Scalar    | optional      | Description as defined for the description field in Part 14     |
 
 **Example**
-```
+
+```json
 {
   "Namespaces": [
-      "http://opcfoundation.org/UA/",
-      "urn:DEMO-5:UA Sample Server",
-      "http://opcfoundation.org/UA/DI/",
-      "http://opcfoundation.org/UA/Machinery/",
-      "http://opcfoundation.org/UA/IA/",
-      "http://opcfoundation.org/UA/MachineTool/",
-      "urn:Demo:MachineTool:myMachine/"
-    ],
-    "StructureDataTypes": "...",
+    "http://opcfoundation.org/UA/",
+    "urn:DEMO-5:UA Sample Server",
+    "http://opcfoundation.org/UA/DI/",
+    "http://opcfoundation.org/UA/Machinery/",
+    "http://opcfoundation.org/UA/IA/",
+    "http://opcfoundation.org/UA/MachineTool/",
+    "urn:Demo:MachineTool:myMachine/"
+  ],
+  "StructureDataTypes": "...",
   "Name": "5:Production.5:ActiveProgram.5:State",
   "Description": {
     "Type": "5:ProductionProgramStateMachineType",
     "TypeNodeID": "nsu=http://opcfoundation.org/UA/Machinery/;i=58997",
-    "AddtionalReference": [
+    "AdditionalReference": [
       {"GeneratesEvents":"nsu=http://opcfoundation.org/UA/Machinery/;i=3444"}
     ]
   },
   "Fields": [{
-	"Name" : "http://opcfoundation.org/UA/Machinery/#name"
-	"Description : "as in Part 14"
-	"FieldFlags : "as in Part 14"
-	"BuiltInType : "12"
-	"DataType : {"id: 12"}
-	"ValueRank : -1
-	"ArrayDimensions : "as in Part 14"
-	"MaxStringLength : "as in Part 14"
-	"DataSetFieldId : " as in Part 14"
-	"Properties: "not used"
+    "Name": "http://opcfoundation.org/UA/Machinery/#name",
+    "Description": "as in Part 14",
+    "FieldFlags": "as in Part 14",
+    "BuiltInType": "12",
+    "DataType": {"id": 12},
+    "ValueRank": -1,
+    "ArrayDimensions": "as in Part 14",
+    "MaxStringLength": "as in Part 14",
+    "DataSetFieldId": "as in Part 14",
+    "Properties": "not used"
   },{
-	"Name" : "http://opcfoundation.org/UA/Machinery/#NumberInList"
-	"Description : "as in Part 14"
-	"FieldFlags : "as in Part 14"
-	"BuiltInType : "5"
-	"DataType : {"id: 5"}
-	"ValueRank : -1
-	"ArrayDimensions : "as in Part 14"
-	"MaxStringLength : "as in Part 14"
-	"DataSetFieldId : " as in Part 14"
-	"Properties: "not used"
+    "Name": "http://opcfoundation.org/UA/Machinery/#NumberInList",
+    "Description": "as in Part 14",
+    "FieldFlags": "as in Part 14",
+    "BuiltInType": "5",
+    "DataType": {"id": 5},
+    "ValueRank": -1,
+    "ArrayDimensions": "as in Part 14",
+    "MaxStringLength": "as in Part 14",
+    "DataSetFieldId": "as in Part 14",
+    "Properties": "not used"
   }]
 }
-```
+
 
 ## DateSet
-The DataSet follows the MetaData and other definitions of the spec.
-A DataSet for the umati Dashboard need to contain at least the Payload as RowData and a DataSet Message Header with the following fields:
+The DataSet follows the MetaData and other definitions of the specification. A DataSet for the umati Dashboard needs to contain at least the Payload as RowData and a DataSet message header with the following fields:
 * Timestamp
 * Status
 
@@ -187,3 +200,16 @@ A DataSet for the umati Dashboard need to contain at least the Payload as RowDat
   }
 }
 ```
+
+## Status
+As definied in OPC UA Part 14 the status should be sended at the following topic:
+` umati.v3/<Encoding>/status/<PublisherId>` with  `<PublisherId>` is the name of the Client
+The value of the Field "IsCyclic" should be `true` and the Status should be published at least every 5 min a slower inverval is possible.
+
+## Application
+The Application can be send optional.
+
+## Connection 
+The Connection can be send optional.
+
+
