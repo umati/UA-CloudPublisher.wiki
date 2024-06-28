@@ -61,8 +61,45 @@ The Name of a DataSet is created by the BrowesPath of the object. The NamespaceU
 It is possible that other BrowesPath are also possible. Alternative BrowsePath can be mapped to the description (see description feed of the MetaData)
 Also references can be mapped into the description.
 
-## Topic Strucute
-todo
+## Topic Structure
+
+The generic Topic structure for OPC UA is
+`<Prefix>/<Encoding>/<MqttMessageType>/<PublisherId>/[<WriterGroup>[/<DataSetWriter>]]`
+
+For the umati Dashboard this Topic structure is restricted as followed:
+- `<Prefix> = umati.v3`
+- `<Encoding> = json`
+- `<MqttMessageType> as in OPC UA PUB/SUB `
+- `<PublisherId> = Name of the Client`
+- `<WriterGroup> = Expanded NodeId of the object that represents the machine`
+- `<DataSetWriter> = BrowsePath`
+
+The BrowsePath in the DataSetWriter is build with a "." between each BrowseNames. The BrowseNames use only the namespaceindex to avoid collisions. For identification of the object the Name of the DataSet with expanded nodeid must be used.
+
+**Examples**
+```umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/2:Identification
+umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production.3:ActiveProgram
+umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production.3:ActiveProgram.1:State
+```
+
+```
+umati.v3/json/metadata/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/2:Identification
+umati.v3/json/metadata/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production.3:ActiveProgram
+umati.v3/json/metadata/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production.3:ActiveProgram.1:State
+```
+
+**alternativ**
+
+To be discussed: Instead of build a large TopicName with "." from the BrowsePath. The Path can also be split into different topic level like here:
+```
+umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/2:Identification
+umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production/3:ActiveProgram
+umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production/3:ActiveProgram/1:State
+```
+
+## DateSetMeta Data
+umati/v2/gfms/demo2/MachineToolType/nsu=http:_2F_2FGF_2FOpcUaServer;i=1
+umati/v2/vdw/smplsrv1/MachineToolType/
 
 
 Data/<PublisherID>/<ExpandedMachineNodeID>/#
