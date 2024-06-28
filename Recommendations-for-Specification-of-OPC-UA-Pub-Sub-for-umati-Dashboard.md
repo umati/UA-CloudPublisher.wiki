@@ -97,30 +97,60 @@ umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMach
 umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production/3:ActiveProgram/1:State
 ```
 
-## DateSetMeta Data
-umati/v2/gfms/demo2/MachineToolType/nsu=http:_2F_2FGF_2FOpcUaServer;i=1
-umati/v2/vdw/smplsrv1/MachineToolType/
+## DateSetMeta 
+The field of the DataSetMeta should mapped as flowed:
+* Namespaces = as definied in Part 14
+* StructureDataTypes = as definied in Part 14
+* Name = BrowsePath with NamespaceUri instead of namespaceindex 
+* Description = JSON-Object containing additional semantics (e.g, references)
+* Fields = Contains the Field description of the variables/properties
+* DataSetClassId = as definied in Part 14
+* ConfigurationVersion = as defined in Part 14
+
+**Description-JSON**
+The Description field need to contain the following entries. The JSON object can extended vendor-specific if nessasary.
+
+| Name                 | DataType       | Dimension | ModellingRule | Description                                                     |
+|----------------------|----------------|-----------|---------------|-----------------------------------------------------------------|
+| Type                 | Browsename     | Scalar    | optional      | Name of the Type of the ObjectType or the VariableType          |
+| TypeNodeID           | ExtendedNodeId | Scalar    |               | NodeId of the Type of the ObjectType or the VariableType        |
+| AdditionalBrowsePath | String         | Scalar    | optional      | If additional BrowsePath exist they can be covered here         |
+| AddtionalReference   | KeyValuePair   | Array     | optional      | Additional Reference from the object. For example GenerateEvent |
+| Description          | String         |  Scalar   |   optional    | Description as definied for the description field in PArt 14    |
+
+**Example**
+{
+  "Namespaces": [
+      "http://opcfoundation.org/UA/",
+      "urn:DEMO-5:UA Sample Server",
+      "http://opcfoundation.org/UA/DI/",
+      "http://opcfoundation.org/UA/Machinery/",
+      "http://opcfoundation.org/UA/IA/",
+      "http://opcfoundation.org/UA/MachineTool/",
+      "urn:Demo:MachineTool:myMachine/"
+    ],
+    "StructureDataTypes": "...",
+  "Name": "5:Production.5:ActiveProgram.5:State",
+  "Description": {
+    "Type": "5:ProductionProgramStateMachineType",
+    "TypeNodeID": "nsu=http://opcfoundation.org/UA/Machinery/;i=58997",
+    "AddtionalReference": [
+      {"GeneratesEvents":"nsu=http://opcfoundation.org/UA/Machinery/;i=3444"}
+    ]
+  },
+  "Fields": {
+    
+  }
+}
 
 
-Data/<PublisherID>/<ExpandedMachineNodeID>/#
+
+## DateSet
+
 
 Data/<PublisherID>/<ExpandedMachineNodeID>/3:ActiveProgramm
 {
 	Name:
 	NumberInList:
-}
-
-metadata/<MachineNodeID>/3:ActiveProgram
-{
-Name = [nsURI]:Production.[nsURI]:ActiveProgram.[nsURI]:State
-Description = JSON( ObjectType/VariableType / NodeID, AddtionalReference,...)
-Fields
-}
-
-Data/<MachineNodeID>/3:Production/3:ActiveProgram/1:State
-Data/<MachineNodeID>/3:Production.3:ActiveProgram.1:State
-{
-	Name = ActiveProgramm/State
-	CurrentState:"Running"
 }
 
