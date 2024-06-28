@@ -96,6 +96,7 @@ umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMach
 umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production/3:ActiveProgram
 umati.v3/json/data/example_publisher_1/nsu=http:_2F_2Fexample.com_2FShowcaseMachineTool_2F;i=66382/3:Production/3:ActiveProgram/1:State
 ```
+This solution is maybe better to debug but do not fit with the OPC UA PubSub sepc
 
 ## DateSetMeta 
 The field of the DataSetMeta should mapped as flowed:
@@ -104,6 +105,9 @@ The field of the DataSetMeta should mapped as flowed:
 * Name = BrowsePath with NamespaceUri instead of namespaceindex 
 * Description = JSON-Object containing additional semantics (e.g, references)
 * Fields = Contains the Field description of the variables/properties
+  * Name = ExpanedBrowseName (NameSpaceUri#Name)
+  * Properties = Not Used
+  * other properties as definied in Part 14
 * DataSetClassId = as definied in Part 14
 * ConfigurationVersion = as defined in Part 14
 
@@ -119,6 +123,7 @@ The Description field need to contain the following entries. The JSON object can
 | Description          | String         |  Scalar   |   optional    | Description as definied for the description field in PArt 14    |
 
 **Example**
+```
 {
   "Namespaces": [
       "http://opcfoundation.org/UA/",
@@ -138,19 +143,47 @@ The Description field need to contain the following entries. The JSON object can
       {"GeneratesEvents":"nsu=http://opcfoundation.org/UA/Machinery/;i=3444"}
     ]
   },
-  "Fields": {
-    
-  }
+  "Fields": [{
+	"Name" : "http://opcfoundation.org/UA/Machinery/#name"
+	"Description : "as in Part 14"
+	"FieldFlags : "as in Part 14"
+	"BuiltInType : "12"
+	"DataType : {"id: 12"}
+	"ValueRank : -1
+	"ArrayDimensions : "as in Part 14"
+	"MaxStringLength : "as in Part 14"
+	"DataSetFieldId : " as in Part 14"
+	"Properties: "not used"
+  },{
+	"Name" : "http://opcfoundation.org/UA/Machinery/#NumberInList"
+	"Description : "as in Part 14"
+	"FieldFlags : "as in Part 14"
+	"BuiltInType : "5"
+	"DataType : {"id: 5"}
+	"ValueRank : -1
+	"ArrayDimensions : "as in Part 14"
+	"MaxStringLength : "as in Part 14"
+	"DataSetFieldId : " as in Part 14"
+	"Properties: "not used"
+  }]
 }
-
-
+```
 
 ## DateSet
+The DataSet follows the MetaData and other definitions of the spec.
+A DataSet for the umati Dashboard need to contain at least the Payload as RowData and a DataSet Message Header with the following fields:
+* Timestamp
+* Status
 
+**Example:**
 
-Data/<PublisherID>/<ExpandedMachineNodeID>/3:ActiveProgramm
+```
 {
-	Name:
-	NumberInList:
+  "Timestamp": "2021-09-27T18:45:19.555Z",
+  "Status": 1073741824,
+  "Payload": {
+    "Name": "Basic Program",
+    "NumberInList": 0
+  }
 }
-
+```
